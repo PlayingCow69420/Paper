@@ -1432,7 +1432,6 @@
 +            }
 +            // CraftBukkit end
              if (this.player.getInventory().getSelectedSlot() != packet.getSlot() && this.player.getUsedItemHand() == InteractionHand.MAIN_HAND) {
-                 this.player.stopUsingItem();
              }
  
              this.player.getInventory().setSelectedSlot(packet.getSlot());
