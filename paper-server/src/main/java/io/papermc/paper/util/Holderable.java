@@ -37,7 +37,11 @@ public interface Holderable<M> extends Handleable<M> {
                 }
                 yield registry.get(Key.key(string));
             }
-            case JsonObjectWrapper(final JsonObject element) -> {
+            case JsonObjectWrapper wrapper -> {
+                // Extract the element manually here.
+                // (If it's a record, use .element(). If it's a standard class, it might be .getElement())
+                final JsonObject element = wrapper.element();
+
                 if (!(registry instanceof final CraftRegistry<?, ?> craftRegistry) || !craftRegistry.supportsDirectHolders()) {
                     throw new IllegalArgumentException("Cannot deserialize direct holders for " + registry);
                 }

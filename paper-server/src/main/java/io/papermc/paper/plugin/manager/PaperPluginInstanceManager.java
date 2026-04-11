@@ -343,9 +343,12 @@ class PaperPluginInstanceManager {
 
         for (final Appender appender : context.getConfiguration().getAppenders().values()) {
             if (appender instanceof AsyncAppender asyncAppender) {
-                final boolean flushed = asyncAppender.flush(100, TimeUnit.MILLISECONDS);
-                if (!flushed) {
-                    this.server.getLogger().log(Level.WARNING, "Failed to flush log messages before plugin unload.");
+                // Log4j2 AsyncAppender uses stop(long, TimeUnit) from the LifeCycle interface
+                // to wait for the queue to drain before closing.
+                final boolean stopped = asyncAppender.stop(100, TimeUnit.MILLISECONDS);
+
+                if (!stopped) {
+                    this.server.getLogger().log(Level.WARNING, "Failed to flush log messages before plugin unload (timeout reached).");
                 }
             }
         }
