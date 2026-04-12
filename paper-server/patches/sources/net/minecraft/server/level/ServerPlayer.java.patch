@@ -1521,7 +1521,7 @@
          ItemStack itemStack = inventory.removeFromSelected(dropStack);
          this.containerMenu
 @@ -2046,7 +_,7 @@
-             this.stopUsingItem();
+
          }
  
 -        this.drop(itemStack, false, true);
