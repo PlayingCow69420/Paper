@@ -828,7 +828,6 @@
 +                // CraftBukkit end
 +                // Paper start - Reset shield blocking on dimension change
 +                if (this.isBlocking()) {
-+                    this.stopUsingItem();
 +                }
 +                // Paper end - Reset shield blocking on dimension change
                  return this;
@@ -1521,7 +1520,6 @@
          ItemStack itemStack = inventory.removeFromSelected(dropStack);
          this.containerMenu
 @@ -2046,7 +_,7 @@
-             this.stopUsingItem();
          }
  
 -        this.drop(itemStack, false, true);
@@ -1665,7 +1663,6 @@
 +        }
 +
 +        this.setHealth(this.getMaxHealth());
-+        this.stopUsingItem(); // CraftBukkit - SPIGOT-6682: Clear active item on reset
 +        this.setAirSupply(this.getMaxAirSupply()); // Paper - Reset players airTicks on respawn
 +        this.setRemainingFireTicks(0);
 +        this.fallDistance = 0;
